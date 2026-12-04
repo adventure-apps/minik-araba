@@ -722,11 +722,13 @@ function tekerAyir(g){
   kok.add(yap(parca[0]));
   aks.forEach((q,ai)=>{for(const zi of [0,1]){const ix=parca[1+ai*2+zi];if(!ix.length)return;const t=yap(ix,q.cx,q.r);t.position.set(q.cx,q.r,0);t.userData.teker=true;t.userData.r=q.r;kok.add(t)}});
   while(g.children.length)g.remove(g.children[0]);g.add(kok)}
+// Tekeri ayrıldığında bozuk görünen modeller (Erman, 4 Ara 2026: Bonbon): teker gövdeyle bütün kalır, dönmez.
+const TEKER_DONMEZ=['rc_bonbon'];
 function modelYukle(ad,yol){return fetch(yol).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>new Promise((tamam,hata)=>{
     const cib=window.createImageBitmap;window.createImageBitmap=undefined;                 // dokular fetch ile değil <img> ile yüklensin
     try{gltf.parse(glbYap(j),'',tamam,hata)}finally{window.createImageBitmap=cib}}))
   .then(r=>{MODEL[ad]=sablon(r.scene);if(/^(rc|kh)_/.test(ad)){const an=renderer.capabilities.getMaxAnisotropy();MODEL[ad].traverse(m=>{const mt=m.material;if(mt)for(const k of ['map','normalMap'])if(mt[k]){mt[k].anisotropy=an;mt[k].needsUpdate=true}})}
-    if(ad==='araba'||/^(rc|kh)_/.test(ad))try{tekerAyir(MODEL[ad])}catch(e){console.warn('teker ayrılamadı',e)}}).catch(e=>{console.warn('model yüklenemedi',yol,e);yuklenemeyen.push(ad)})}
+    if(ad==='araba'||(/^(rc|kh)_/.test(ad)&&!TEKER_DONMEZ.includes(ad)))try{tekerAyir(MODEL[ad])}catch(e){console.warn('teker ayrılamadı',e)}}).catch(e=>{console.warn('model yüklenemedi',yol,e);yuklenemeyen.push(ad)})}
 const EV_RENK=['mavi','yesil','sari','turuncu','pembe','dukkan'];
 // Arabalar ve kahraman arabaları (4 Ara 2026): her biri kendi 3D modeli (gerçek kumandalı oyuncak). ~1 MB'lık 20 model açılışı yavaşlatmasın diye
 // oyun açıldıktan sonra arka planda yüklenir; model gelene kadar eski (tek modelden türetilen) araba görünür, gelince yerine geçer.
