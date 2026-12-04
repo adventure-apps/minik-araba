@@ -1410,6 +1410,9 @@ function ikonUret(boy=512){const rt=new THREE.WebGLRenderTarget(boy,boy);rt.text
     const sg=q.createLinearGradient(0,boy*.66,0,boy);sg.addColorStop(0,'rgba(255,240,220,.18)');sg.addColorStop(1,'rgba(30,18,70,.45)');q.fillStyle=sg;q.fillRect(0,boy*.6,boy,boy*.4);
     q.fillStyle='#e9dfd2';q.fillRect(0,boy*.64,boy,boy*.028);q.fillStyle='rgba(0,0,0,.28)';q.fillRect(0,boy*.668,boy,boy*.012);q.restore();
     q.fillStyle='rgba(0,0,0,.3)';q.beginPath();q.ellipse(boy*.5,boy*.735,boy*.3,boy*.045,0,0,7);q.fill();q.drawImage(ar,-boy*.035,-boy*.03,boy*1.07,boy*1.07)}).toDataURL('image/png')}
+// Teker dönüşü kare başına sınırlı (4 Ara 2026): hızda teker kare başına ~120° dönüyor, 5 kollu jantta bu kolların yerinde durması ya da
+// geri gitmesi gibi görünüyordu (araba tekeri yanılsaması; Takla "paten yapar gibi"). 0,55 rad, 5 kollu simetrinin (72°) yarısının altında.
+function tekerDon(t,yol){const z=t.userData.eksen==='z',a=yol/(z?t.userData.yaricap:.4),d=Math.sign(a)*Math.min(Math.abs(a),.55);if(z)t.rotation.z-=d;else t.rotation.x-=d}
 function arabaYap(){
   if(araba){sahne.remove(araba)}
   if((ayar.araba|0)>=acikSayi())ayar.araba=0;if((ayar.renk|0)>=acikSayi())ayar.renk=0;
@@ -1665,7 +1668,7 @@ function arabaYerlestir(dt=0){
    if(!D.hava)D.hy=(D.hy||0)*Math.exp(-9*dt);ic.rotation.y=-(D.hy||0);ic.rotation.z=D.yalpa+(D.hava?(D.hy||0)*.35:-(D.kaldK||0)*.16);if(D.durum!=='yan')ic.rotation.x=D.yunus}
   if(D.ezilme>0)D.ezilme-=dt;const e=Math.max(0,D.ezilme)/.3,S=.5;ic.scale.set(S*(1+e*.12),S*(1-e*.2),S*(1+e*.08));
   ic.position.y=D.durum==='yaris'&&!D.hava?Math.sin(performance.now()/60)*.02*(D.v/34):0;
-  for(const t of ic.userData.tekerler){if(t.userData.eksen==='z')t.rotation.z-=D.v*dt/t.userData.yaricap;else t.rotation.x-=D.v*dt/.4}
+  for(const t of ic.userData.tekerler)tekerDon(t,D.v*dt)
   araba.visible=!(D.koruma>0&&Math.floor(D.koruma*10)%2===0);
   gunes.position.set(araba.position.x+18,araba.position.y+40,araba.position.z+12);gunes.target.position.copy(araba.position);
 }
@@ -1859,7 +1862,7 @@ function onlineKare(dt){if(!ON.aktif||!ON.oda)return;mermiGuncelle(dt);
     R.b=v.b&&PIST.off[sinirla(Math.round(R.s),0,PIST.n)]?1:0;
     const f=cerceve(R.s,C3,R.b),m=r.m;m.visible=true;m.position.set(f.P.x+f.N.x*R.d,R.y,f.P.z+f.N.z*R.d);_rf.copy(m.position).add(f.T);m.lookAt(_rf);m.rotateY(Math.PI);
      {const ds=R.s-(R.sTek??R.s);R.sTek=R.s;const tk=m.userData.ic&&m.userData.ic.userData.tekerler;   // rakibin tekerleri de yol aldıkça döner (önce hiç dönmüyordu)
-      if(tk&&Math.abs(ds)<3)for(const t of tk){if(t.userData.eksen==='z')t.rotation.z-=ds/t.userData.yaricap;else t.rotation.x-=ds/.4}}
+      if(tk&&Math.abs(ds)<3)for(const t of tk)tekerDon(t,ds)}
     if((typeof v.bitti==='number'&&D.durum!=='bitti')||(typeof v.bitti!=='number'&&D.durum!=='bitti'&&R.s>D.s)||(typeof v.bitti==='number'&&D.durum==='bitti'&&v.bitti<D.sure))onde++;
     // arabalar çarpışır: ikisi de yana savrulur ve yavaşlar (arkadan vuran daha çok); köprüde, adada yoldan çıkarır
     if(D.durum==='yaris'&&v.dur==='yaris'&&!ON.carpT&&D.geriT<=0&&D.sure>1.5&&R.b===(D.b?1:0)&&Math.abs(R.s-D.s)<1.7&&Math.abs(R.d-D.d)<1.25&&Math.abs(R.y-D.y)<1.2){const yon=D.d>=R.d?1:-1;
