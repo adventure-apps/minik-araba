@@ -412,21 +412,18 @@ button:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}
 #oOyuncular .slot span{text-align:left;min-width:0}
 .onGeri[hidden]{display:block!important;visibility:hidden}
 
-/* ---- Ana ekran kumandası (7 Ara 2026) ---- */
-#kumanda{position:absolute;z-index:2;left:50%;bottom:2px;width:min(44%,190px);height:auto;translate:-50% 0;rotate:-7deg;filter:drop-shadow(0 6px 0 rgba(0,0,0,.28));animation:kSall 3.6s ease-in-out infinite}
-#kumanda .kCubukS{animation:kGaz 1.8s ease-in-out infinite}
-#kumanda .kCubukD{animation:kDireks 2.4s ease-in-out infinite;transform-origin:178px 108px}
-#kumanda .kLed{animation:kLed 1.1s steps(2,end) infinite}
-#kumanda .kAnten{transform-origin:187px 64px;animation:kAnten 3.6s ease-in-out infinite}
-@keyframes kSall{0%,100%{translate:-50% 0}50%{translate:-50% -4px}}
-@keyframes kGaz{0%,100%{transform:translateY(-6px)}50%{transform:translateY(4px)}}
-@keyframes kDireks{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
-@keyframes kLed{0%{opacity:1}100%{opacity:.25}}
-@keyframes kAnten{0%,100%{rotate:-3deg}50%{rotate:4deg}}
-#mSahne{padding-bottom:min(26vw,118px)}
-#mSahne canvas{animation:mSuz 3.6s ease-in-out infinite,mDon 2.4s ease-in-out infinite}
-@keyframes mDon{0%,100%{rotate:-4deg}50%{rotate:4deg}}
-@media (prefers-reduced-motion:reduce){#kumanda,#kumanda *{animation:none!important}}
+/* ---- Ana ekran sahnesi (9 Ara 2026): kahraman kumandayla arabayı sürer, araba hamur kaidede döner ---- */
+#mTur{position:absolute;z-index:2;left:-2%;top:50%;width:min(76%,440px);aspect-ratio:560/520;translate:0 -50%}
+#mTur canvas{position:absolute;z-index:2;left:0;top:0;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:560/460;max-height:none!important;animation:none!important}
+#mKaide{position:absolute;z-index:1;left:50%;top:var(--kaideY,57%);width:80%;aspect-ratio:3.2;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#ffb067 0,#f08a3c 45%,#c25d22 72%,#8a3c15 100%);border:4px solid #fff;box-shadow:0 10px 0 #6e2f10,0 18px 26px rgba(10,6,40,.5),inset 0 6px 10px rgba(255,255,255,.35)}
+#mSahne::after{display:none}
+#mSurucu{position:absolute;z-index:3;right:2%;bottom:6%;height:min(70%,330px);aspect-ratio:.62;animation:mNefes 3.2s ease-in-out infinite;transform-origin:50% 100%}
+#mKah{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 6px rgba(10,6,40,.45))}
+#kumanda{position:absolute;z-index:2;left:-6%;top:47%;width:58%;height:auto;rotate:-14deg;filter:drop-shadow(0 5px 4px rgba(10,6,40,.45));animation:kOyna 2.4s ease-in-out infinite}
+@keyframes mNefes{0%,100%{scale:1 1}50%{scale:1.012 .99}}
+@keyframes kOyna{0%,100%{rotate:-16deg}50%{rotate:-10deg}}
+@media (prefers-reduced-motion:reduce){#mSurucu,#kumanda{animation:none}}
 </style>
 </head>
 <body>
@@ -460,24 +457,10 @@ button:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}
     <div id="profil"><span aria-hidden="true">👤</span><b id="pYazi"></b><input class="oAlan" id="pAd" maxlength="14" placeholder="Oyuncu adın" aria-label="Oyuncu adı" autocomplete="off"><button type="button" class="dugme ikincil" id="pBtn">Kaydet</button><button type="button" class="dugme ikincil" id="pProfil" aria-label="Profil">📊</button></div>
     <h1 id="logo" aria-label="Clay Hero: Minik Araba"><span class="lTeker" aria-hidden="true"></span><span class="lYazi"><small>CLAY HERO</small><b>MİNİK ARABA</b></span><span class="lTeker" aria-hidden="true"></span></h1>
     <!-- Ana menü (7 Ara 2026): yalnız modlar; araba ve renk moddan sonra seçilir. Vitrin son kullanılan arabayı gösterir. -->
-    <div id="mSahne" aria-hidden="true"><canvas id="arabaOn" width="440" height="230"></canvas><svg id="kumanda" viewBox="0 0 240 178" aria-hidden="true">
-  <defs>
-   <linearGradient id="kGv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0503f"/><stop offset="1" stop-color="#b2231a"/></linearGradient>
-   <radialGradient id="kKuyu" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3a2c78"/><stop offset="1" stop-color="#1a1240"/></radialGradient>
-   <radialGradient id="kTop" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#e09a00"/></radialGradient>
-  </defs>
-  <g class="kAnten"><rect x="182" y="8" width="10" height="56" rx="5" fill="#2b2540" stroke="#fff" stroke-width="3"/><circle cx="187" cy="9" r="9" fill="url(#kTop)" stroke="#fff" stroke-width="3"/></g>
-  <ellipse cx="120" cy="168" rx="96" ry="9" fill="rgba(10,6,40,.35)"/>
-  <path d="M30 60h180a24 24 0 0 1 24 24v30c0 26-10 46-34 46h-26c-14 0-18-14-30-14H96c-12 0-16 14-30 14H40C16 160 6 140 6 114V84a24 24 0 0 1 24-24z" fill="url(#kGv)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M34 68h172a16 16 0 0 1 14 8" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-linecap="round"/>
-  <rect x="96" y="74" width="48" height="24" rx="8" fill="#1a1240" stroke="#fff" stroke-width="3"/>
-  <circle class="kLed" cx="109" cy="86" r="5" fill="#4dff7a"/><rect x="119" y="83" width="18" height="6" rx="3" fill="#39e0f0" opacity=".8"/>
-  <circle cx="62" cy="108" r="30" fill="url(#kKuyu)" stroke="#fff" stroke-width="4"/>
-  <circle cx="178" cy="108" r="30" fill="url(#kKuyu)" stroke="#fff" stroke-width="4"/>
-  <g class="kCubukS"><line x1="62" y1="108" x2="62" y2="96" stroke="#d9d3f2" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="94" r="13" fill="url(#kTop)" stroke="#fff" stroke-width="3"/></g>
-  <g class="kCubukD"><line x1="178" y1="108" x2="178" y2="96" stroke="#d9d3f2" stroke-width="7" stroke-linecap="round"/><circle cx="178" cy="94" r="13" fill="url(#kTop)" stroke="#fff" stroke-width="3"/></g>
-  <circle cx="120" cy="124" r="8" fill="#2e9e4c" stroke="#fff" stroke-width="3"/><circle cx="120" cy="146" r="6" fill="#ef8a17" stroke="#fff" stroke-width="3"/>
- </svg></div>
+    <div id="mSahne" aria-hidden="true">
+   <div id="mTur"><div id="mKaide"></div><canvas id="arabaOn" width="560" height="460"></canvas></div>
+   <div id="mSurucu"><img id="mKah" alt=""><img id="kumanda" src="oyun/yaris/kumanda/kumanda.webp" alt=""></div>
+  </div>
     <nav id="modlar" aria-label="Oyun modları">
       <button type="button" class="mKart arcade" id="arcadeBtn"><i aria-hidden="true">🏆</i><span><b>Arcade</b><small id="arcYazi">10 bölüm</small></span><em aria-hidden="true">›</em></button>
       <button type="button" class="mKart survivor" id="survivorBtn"><i aria-hidden="true">🏁</i><span><b>Survivor</b><small id="svYazi">Botlara karşı eleme yarışı</small></span><em aria-hidden="true">›</em></button>
@@ -500,7 +483,7 @@ button:focus-visible{outline:3px solid #ffd23a;outline-offset:3px}
       <div class="renkler" id="renkler" role="group" aria-label="Araba rengi"></div>
       <div class="pistler" id="pistler"></div>
     </div>
-    <small id="surum" style="flex:none;font:600 10px var(--yazi);color:#b9aeea;opacity:.8;text-align:center">sürüm 3.14 · 7 Ara</small>
+    <small id="surum" style="flex:none;font:600 10px var(--yazi);color:#b9aeea;opacity:.8;text-align:center">sürüm 3.15 · 9 Ara</small>
   </div>
 </div>
 <div class="ov" id="aracOv" hidden>
@@ -1423,11 +1406,12 @@ function renkUygula(m,idx){if(!idx||(typeof idx!=='object'&&!RENK_TON[idx])||(ty
     o.material=renkMat[an]})}
 // menüde seçilen arabanın önizlemesi: araba bir kez ayrı sahnede çizilip küçük tuvale aktarılır
 let onRT=null;
+let ONIZ=null;   // menü döner kaidesi: {aci,y,uz,bak}
 function arabaOnizle(bak,tuvalId,kah){const cv=$(tuvalId||'arabaOn');if(!cv||!araba)return;const w=cv.width,h=cv.height,asil=araba;if(kah){araba=arabaKur(0,0,kah);bak=0}else if(bak!=null)araba=arabaKur(bak,bak>=7?0:Math.min(bak,RENKLER.length-1)===0?0:Math.min(bak,RENKLER.length-1)%RENKLER.length);
-  if(!onRT){onRT=new THREE.WebGLRenderTarget(w,h);onRT.texture.colorSpace=THREE.SRGBColorSpace}
+  if(!onRT||onRT.width!==w||onRT.height!==h){if(onRT)onRT.dispose();onRT=new THREE.WebGLRenderTarget(w,h);onRT.texture.colorSpace=THREE.SRGBColorSpace}
   const sc=new THREE.Scene(),kam=new THREE.PerspectiveCamera(32,w/h,.1,50),gun=new THREE.DirectionalLight('#ffffff',2);sc.add(new THREE.HemisphereLight('#ffffff','#888888',1.5));gun.position.set(3,6,4);sc.add(gun);
-  const p0=araba.position.clone(),q0=araba.quaternion.clone();araba.position.set(0,0,0);araba.quaternion.identity();araba.rotation.y=Math.PI*.82;sc.add(araba);
-  kam.position.set(0,1.25,3.5);kam.lookAt(0,.42,0);
+  const p0=araba.position.clone(),q0=araba.quaternion.clone();araba.position.set(0,0,0);araba.quaternion.identity();araba.rotation.y=ONIZ?ONIZ.aci:Math.PI*.82;sc.add(araba);
+  kam.position.set(0,ONIZ?ONIZ.y:1.25,ONIZ?ONIZ.uz:3.5);kam.lookAt(0,ONIZ?ONIZ.bak:.42,0);
   const eski=renderer.getRenderTarget(),renk=new THREE.Color();renderer.getClearColor(renk);const alfa=renderer.getClearAlpha();
   renderer.setRenderTarget(onRT);renderer.setClearColor('#000000',0);renderer.clear();renderer.render(sc,kam);
   const buf=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(onRT,0,0,w,h,buf);renderer.setRenderTarget(eski);renderer.setClearColor(renk,alfa);
@@ -1890,6 +1874,12 @@ addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')basili($('sol')
 // test modu: başlıktaki CLAY HERO rozetine art arda 5 kez dokununca bütün arabalar ve renkler açılır (yeniden 5 dokunuş kapatır)
 {let say=0,zt=0;document.querySelector('#logo small').addEventListener('click',()=>{clearTimeout(zt);zt=setTimeout(()=>say=0,1500);if(++say>=5){say=0;testModu=!testModu;try{localStorage.setItem('yaris_test',testModu?'1':'0')}catch(_){}menuBak=null;arabaYap();menuCiz()}})}
 {const adim=y=>{const n=$('arabalar').children.length,sec=menuBak!=null?menuBak:kahOz()?ARABALAR.length-1+(ayar.kah|0):(ayar.araba|0);$('arabalar').children[(sec+y+n)%n].click()};$('kOnce').onclick=()=>adim(-1);$('kSonra').onclick=()=>adim(1)}
+// ana menü: araba kaidede yavaşça döner. Kareler bir kez çizilir (araba/renk değişince yeniden), sonra sırayla gösterilir
+const MDON={kare:[],i:0,imza:'',N:36};
+function menuDonerKur(){const cv=$('arabaOn');if(!cv||!araba)return;const imza=(ayar.araba|0)+'|'+(ayar.renk|0)+'|'+(ayar.kah|0)+'|'+ayar.gorunus;if(imza===MDON.imza&&MDON.kare.length)return;
+  MDON.imza=imza;MDON.kare=[];try{for(let q=0;q<MDON.N;q++){ONIZ={aci:Math.PI*.82+q/MDON.N*Math.PI*2,y:1.05,uz:2.8,bak:.47};arabaOnizle(null,'arabaOn');
+    const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);MDON.kare.push(c)}}finally{ONIZ=null}MDON.i=0}
+setInterval(()=>{if(!MDON.kare.length||$('menu').hidden||document.hidden)return;MDON.i=(MDON.i+1)%MDON.kare.length;const cv=$('arabaOn'),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);g.drawImage(MDON.kare[MDON.i],0,0)},1000/14);
 let menuBak=null;   // menüde bakılan kilitli araba (seçilemez, yalnızca gösterilir)
 // sıra numarası: 0-6 arabalar, 7-11 kahraman arabaları
 function aracSecici(kap,yazi,siralar,oku,yaz){const NA=ARABALAR.length;kap.textContent='';
@@ -1918,7 +1908,8 @@ function menuCiz(){
    $('kartOz').innerHTML=[['Hız',c(o.hiz,.9,1.1)],['Nitro hızı',c(o.nitroH,38.5,43)],['Nitro süresi',c(o.nitroS,3,6.2)],['Yokuş',c(o.yokus*o.hiz,.85,1.3)],['Sekme',c(o.sek,.34,.64)]].map(([ad,y])=>`<div class="ozS"><span>${ad}</span><i><b style="width:${y}%"></b></i></div>`).join('');
    {const ke=$('kartEt');ke.textContent='';for(const [yz,tr] of (kh?KAH_ET[ayar.kah|0]:ARABA_ET[ix])||[]){const sp=document.createElement('span');sp.textContent=yz;if(tr!=='n')sp.className=tr;ke.appendChild(sp)}}
    {const kl=menuBak!=null;$('arabaNot').textContent=kl?'Arcade\'de '+menuBak+'. bölümü geçince açılır.':'';$('arabaNot').style.minHeight=kl?'':'0'}}
-  try{arabaOnizle(kahOz()?null:menuBak)}catch(_){}
+  try{menuDonerKur()}catch(_){}
+  {const g=$('mKah'),y='oyun/kahraman/'+ayar.gorunus+'/k_dur.png';if(g.getAttribute('src')!==y)g.src=y}
   const p=$('pistler');p.innerHTML='';
   {const no=siradakiBolum(),bitti=(kayit.bolum|0)>=BOLUM_SURE.length,k=kayit[0],b=document.createElement('button');b.type='button';b.className='pist';
     b.innerHTML=`<b>Arcade</b><small>${bitti?'Bütün bölümler tamam':'Bölüm '+no+' / '+BOLUM_SURE.length}<br>⏱ ${BOLUM_SURE[no-1]} sn</small>`;
@@ -2138,9 +2129,17 @@ const BOT_KADRO=[
 const ON_ZOR=()=>ON.bot||ON.svKur?ZORLUK[sinirla(ayar.zor??1,0,2)]:ZORLUK[1];   // online'da zorluk hep Normal
 const botAdiMi=a=>BOT_KADRO.some(b=>b.ad.toLocaleLowerCase('tr')===String(a).trim().toLocaleLowerCase('tr'));
 // Bot arabaları: Survivor'da yalnız normal arabalar (güçsüz), Online'da yalnız kahraman arabaları (güçlü)
+function karistir(d){for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+// online botların arabası (9 Ara 2026): kahramanlar karıştırılmış desteden dağıtılır, aynı yarışta kahraman tekrarlanmaz;
+// gerçek oyuncuların seçtiği kahramanlar önce desteden çıkarılır. Kahraman biterse bot rastgele renkte normal araba alır.
+function botArabaDestesi(adet){const insan=new Set((ON.oda?digerleri(ON.oda.peers()):[]).map(p=>p.presence.kah|0).concat([ayar.kah|0]));
+  const kh=karistir([...Array(KAHRAMANLAR.length-1)].map((_,i)=>i+1)),deste=[...kh.filter(k=>!insan.has(k)),...kh.filter(k=>insan.has(k))];
+  const arb=karistir([...Array(ARABALAR.length)].map((_,i)=>i));
+  return [...Array(adet)].map((_,q)=>q<deste.length?{tip:0,renk:0,kah:deste[q]}:{tip:arb[q%arb.length],renk:Math.floor(Math.random()*RENKLER.length),kah:0})}
 function botlarKur(adet,tur,izgara0){const kadro=[BOT_KADRO[0],...BOT_KADRO.slice(1).sort(()=>Math.random()-.5)].slice(0,adet).sort(()=>Math.random()-.5);   // en zor bot (Turbo) her yarışta vardır, diğerleri rastgele
+  const deste=ON.svKur?null:botArabaDestesi(kadro.length);
   return kadro.map((ks,q)=>{const iz=izgara0+q,s0=Math.max(1,9-2*Math.floor(iz/4));return{ks,peer:'bot'+q,isMe:false,kind:'viewer',guest:false,
-    presence:{ad:ks.ad,...(ON.svKur?{tip:Math.floor(Math.random()*ARABALAR.length),renk:Math.floor(Math.random()*RENKLER.length),kah:0}:{tip:0,renk:0,kah:1+Math.floor(Math.random()*(KAHRAMANLAR.length-1))}),oyn:tur,dur:'bekle',s:s0,d:0,y:0,b:0,v:0},beceri:ks.beceri+Math.random()*.012+(ON_ZOR().fark),nitroVar:BOT_KADRO.indexOf(ks)<ON_ZOR().nitro,v:0,s:s0,d:[-3,-1,1,3][iz%4],hedefD:0,hataT:5+Math.random()*8,hata:0,nitroT:9+Math.random()*12,nitro:0,gucT:6+Math.random()*8,gucN:0,sisT:0,arizaT:0,faz:Math.random()*6,aktif:true}})}
+    presence:{ad:ks.ad,...(ON.svKur?{tip:Math.floor(Math.random()*ARABALAR.length),renk:Math.floor(Math.random()*RENKLER.length),kah:0}:deste[q]),oyn:tur,dur:'bekle',s:s0,d:0,y:0,b:0,v:0},beceri:ks.beceri+Math.random()*.012+(ON_ZOR().fark),nitroVar:BOT_KADRO.indexOf(ks)<ON_ZOR().nitro,v:0,s:s0,d:[-3,-1,1,3][iz%4],hedefD:0,hataT:5+Math.random()*8,hata:0,nitroT:9+Math.random()*12,nitro:0,gucT:6+Math.random()*8,gucN:0,sisT:0,arizaT:0,faz:Math.random()*6,aktif:true}})}
 // bir oyuncunun gücü bota geldi
 function botVur(g){const b=ON.botlar&&ON.botlar.find(q=>q.peer===g.h&&q.aktif);if(!b||b.kalkanT>0)return;const kat=g.x2?2:1;
   if(g.tip==='akil'){for(const q of (g.x2?ON.botlar.filter(q=>q.aktif&&!(q.kalkanT>0)&&Math.abs(q.s-b.s)<55):[b]))q.hata=2.5;return}
